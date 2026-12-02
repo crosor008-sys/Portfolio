@@ -3,228 +3,770 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кирилл — Видеомонтаж</title>
+  <title>Кирилл — Видеомонтаж под ключ | gallery40</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #16161a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text-main: #f4f4f6;
+      --text-muted: #8e8e98;
+      --text-dim: #5c5c66;
+      --accent: #ffffff;
+      --green: #22c55e;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #0b0b0d;
-      color: #f4f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Мягкое верхнее свечение как на Framer-сайтах */
+    .bg-glow {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 460px;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.07) 0%, rgba(9, 9, 11, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .container {
-      max-width: 1040px;
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 72px 24px 96px;
+      padding: 0 20px;
     }
 
-    /* Первый экран */
-    header {
-      max-width: 640px;
-      margin-bottom: 72px;
+    /* Плавающий хедер-капсула */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #a1a1aa;
-      margin-bottom: 16px;
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      width: 100%;
+      max-width: 720px;
+      padding: 10px 12px 10px 20px;
+      background: rgba(17, 17, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
     }
 
-    h1 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
-    }
-
-    .subtitle {
-      font-size: 17px;
-      color: #a1a1aa;
-      margin-bottom: 32px;
-      max-width: 560px;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: #2AABEE;
-      color: #ffffff;
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      padding: 14px 28px;
-      border-radius: 8px;
+      letter-spacing: -0.02em;
     }
 
-    /* 3 лучшие работы (9:16) */
-    .works-section {
-      margin-bottom: 88px;
+    .logo span {
+      color: var(--text-muted);
     }
 
-    .section-label {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
       font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #71717a;
-      margin-bottom: 28px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    .grid {
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: #09090b;
+      background: var(--accent);
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Секции и теги */
+    section {
+      padding: 72px 0;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .pill-dot.live {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 84px;
+      padding-bottom: 64px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5.5vw, 58px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 .muted {
+      display: block;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Заголовки блоков */
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    /* Сетка портфолио */
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 20px;
     }
 
-    .card {
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
     }
 
-    .video-wrap {
+    .project-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+    }
+
+    .video-box {
+      position: relative;
       width: 100%;
       aspect-ratio: 9 / 16;
-      background-color: #16161a;
-      border: 1px solid #242429;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 14px;
+      background: #050507;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .video-wrap video {
+    .video-box video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .card-title {
+    .project-meta {
+      padding: 16px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-title {
       font-size: 16px;
       font-weight: 600;
-      color: #f4f4f6;
-      margin-bottom: 4px;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
     }
 
-    .card-desc {
-      font-size: 14px;
-      color: #a1a1aa;
+    .project-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    /* Футер */
-    footer {
-      border-top: 1px solid #1f1f24;
-      padding-top: 56px;
+    .project-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Бенто-блок: Обо мне + Софт */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 24px;
     }
 
-    .footer-text h2 {
-      font-size: 24px;
+    .bento-card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .bento-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .tool-pill span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 20px;
       font-weight: 700;
-      margin-bottom: 6px;
+      letter-spacing: -0.02em;
     }
 
-    .footer-text p {
+    .stat-item span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* FAQ Аккордеон */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    details:hover {
+      border-color: var(--border-hover);
+    }
+
+    details[open] {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
       font-size: 15px;
-      color: #a1a1aa;
-    }
-
-    .footer-actions {
+      font-weight: 500;
       display: flex;
       align-items: center;
-      gap: 20px;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .tg-link {
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .faq-icon {
+      transform: rotate(45deg);
+      color: var(--text-main);
+    }
+
+    .faq-answer {
+      padding: 0 22px 20px;
       font-size: 14px;
-      color: #a1a1aa;
-      text-decoration: none;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 760px;
     }
 
-    @media (max-width: 820px) {
-      .container {
-        padding: 48px 20px 72px;
+    /* Финальный CTA блок */
+    .cta-box {
+      background: linear-gradient(180deg, #141418 0%, #0e0e11 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 52px 28px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      max-width: 580px;
+      margin: 0 auto 14px;
+    }
+
+    .cta-box p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin: 0 auto 28px;
+    }
+
+    /* Футер */
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--text-main);
+    }
+
+    /* Адаптив */
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
       }
 
-      .grid {
+      .bento-grid {
         grid-template-columns: 1fr;
-        max-width: 380px;
-        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .hero {
+        padding-top: 56px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">Кирилл · Видеомонтаж</div>
-      <h1>Собираю ролики, которые досматривают — без срывов сроков</h1>
-      <p class="subtitle">
-        Монтаж под ключ: динамичный темп, чистый звук и понятная графика. Среди проектов — EMRA, Russia Miele Club и недвижимость в Москве.
-      </p>
-      <a class="btn" href="https://t.me/gallery_40" target="_blank" rel="noopener">Написать в Telegram</a>
-    </header>
+  <div class="bg-glow"></div>
 
-    <section class="works-section">
-      <div class="section-label">Примеры работ</div>
-      <div class="grid">
-        <article class="card">
-          <div class="video-wrap">
+  <!-- Навигация -->
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a href="#" class="logo">gallery40<span>.site</span></a>
+      <div class="nav-links">
+        <a href="#projects">работы</a>
+        <a href="#about">обо мне</a>
+        <a href="#faq">вопросы</a>
+      </div>
+      <a href="https://t.me/gallery_40" target="_blank" rel="noopener" class="nav-cta">написать</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="pill-tag">
+        <span class="pill-dot live"></span>
+        открыт к новым проектам
+      </div>
+      <h1>
+        <span class="muted">кадр за кадром.</span>
+        монтаж, который досматривают.
+      </h1>
+      <p>
+        Привет, я Кирилл. Собираю вертикальные ролики под ключ для экспертов, бизнеса и недвижимости — с плотным темпом, чистым звуком и акцентами на удержание.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">смотреть работы</a>
+        <a href="https://t.me/gallery_40" target="_blank" rel="noopener" class="btn-secondary">обсудить в Telegram</a>
+      </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section id="projects">
+      <div class="section-head">
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          портфолио
+        </div>
+        <h2>избранные работы</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Карточка 1 -->
+        <article class="project-card">
+          <div class="video-box">
             <video controls playsinline preload="metadata" poster="emra.jpg">
               <source src="emra.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="card-title">EMRA</div>
-          <div class="card-desc">Промо-ролик с анонсом конкурса</div>
+          <div class="project-meta">
+            <div class="project-top">
+              <h3 class="project-title">EMRA</h3>
+              <span class="project-badge">промо · конкурс</span>
+            </div>
+            <p class="project-desc">Промо-ролик с анонсом конкурса: быстрый вход, динамичная подача и акцент на оффер с первых секунд.</p>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="video-wrap">
+        <!-- Карточка 2 -->
+        <article class="project-card">
+          <div class="video-box">
             <video controls playsinline preload="metadata" poster="Miele.jpg">
               <source src="Miele.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="card-title">Russia Miele Club</div>
-          <div class="card-desc">Как не попасть на обман при покупке техники на маркетплейсах</div>
+          <div class="project-meta">
+            <div class="project-top">
+              <h3 class="project-title">Russia Miele Club</h3>
+              <span class="project-badge">разбор · техника</span>
+            </div>
+            <p class="project-desc">Как не попасть на обман при покупке техники на маркетплейсах: визуальные вставки и работа со вниманием.</p>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="video-wrap">
+        <!-- Карточка 3 -->
+        <article class="project-card">
+          <div class="video-box">
             <video controls playsinline preload="metadata" poster="realty.jpg">
               <source src="realty.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="card-title">Комплекс Эсамбаева · Москва</div>
-          <div class="card-desc">Продажа квартир и помещений на пешеходном бульваре</div>
+          <div class="project-meta">
+            <div class="project-top">
+              <h3 class="project-title">Комплекс Эсамбаева · Москва</h3>
+              <span class="project-badge">недвижимость</span>
+            </div>
+            <p class="project-desc">Продажа квартир и помещений на пешеходном бульваре: структурная подача объекта и графические акценты.</p>
+          </div>
         </article>
       </div>
     </section>
 
-    <footer>
-      <div class="footer-text">
-        <h2>Нужен монтаж?</h2>
-        <p>Напишите в Telegram и скиньте референс — обсудим задачу и сроки.</p>
+    <!-- Обо мне и инструменты -->
+    <section id="about">
+      <div class="section-head">
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          подход и стек
+        </div>
+        <h2>как я работаю с видео</h2>
       </div>
-      <div class="footer-actions">
-        <a class="btn" href="https://t.me/gallery_40" target="_blank" rel="noopener">Написать @gallery_40</a>
-        <!-- Слот под ТГ-канал для прогрева: -->
-        <!-- <a class="tg-link" href="https://t.me/твой_канал" target="_blank" rel="noopener">Telegram-канал →</a> -->
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div>
+            <h3>Смысл и ритм важнее спецэффектов ради спецэффектов</h3>
+            <p>
+              В каждом ролике вырезаю лишние паузы, выстраиваю динамику первых трёх секунд и добавляю графику только там, где она помогает донести мысль. Вы отдаёте исходники — на выходе получаете готовый файл, который можно сразу публиковать.
+            </p>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <strong>1–3 дня</strong>
+              <span>средний срок сдачи ролика</span>
+            </div>
+            <div class="stat-item">
+              <strong>9:16 / 16:9</strong>
+              <span>Reels, Shorts, TikTok и YouTube</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div>
+            <h3>Рабочий стек</h3>
+            <p style="margin-bottom: 18px;">
+              Собираю монтаж, моушн-графику, чистку голоса и цветокоррекцию в едином пайплайне без потери качества.
+            </p>
+            <div class="tools-list">
+              <div class="tool-pill"><span></span>Premiere Pro</div>
+              <div class="tool-pill"><span></span>After Effects</div>
+              <div class="tool-pill"><span></span>DaVinci Resolve</div>
+              <div class="tool-pill"><span></span>Photoshop</div>
+              <div class="tool-pill"><span></span>AI-генерация</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-head">
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          faq
+        </div>
+        <h2>частые вопросы</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>
+            Сколько стоит монтаж ролика?
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            Стоимость зависит от хронометража, объёма исходников и плотности графики. Напишите мне в Telegram, скиньте пример того, что хотите получить — оценю задачу и назову точную цену за 10 минут.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Что нужно от меня для старта?
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            Ссылка на исходники в облаке (Яндекс Диск, Google Drive или Telegram), короткое описание задачи и 1–2 референса по темпу или подаче, если они есть. Дальше я сам отбираю дубли, чищу звук и собираю ролик.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Сколько времени занимает монтаж?
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            Обычно от 1 до 3 дней на ролик в зависимости от сложности графики. Если задача срочная и нужно выпустить видео сегодня-завтра — предупредите сразу, подстрою график.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Входят ли правки в стоимость?
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            Да, в работу заложены 2 круга точечных правок по темпу, титрам или акцентам, чтобы итоговый ролик полностью совпал с вашей задачей.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            В каком формате я получу готовое видео?
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            Готовый файл в MP4 (H.264, 1080p или 4K) с выровненной громкостью голоса и цветокоррекцией — полностью подготовленный под алгоритмы Reels, Shorts, TikTok или YouTube.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section style="padding-top: 24px;">
+      <div class="cta-box">
+        <div class="pill-tag">
+          <span class="pill-dot live"></span>
+          на связи в Telegram
+        </div>
+        <h2>Есть исходники и задача? Давайте обсудим проект.</h2>
+        <p>Напишите в личные сообщения — подскажу по формату, срокам и стоимости под ваш канал.</p>
+        <a href="https://t.me/gallery_40" target="_blank" rel="noopener" class="btn-primary">Написать @gallery_40</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Кирилл · gallery40.site</span>
+      <div style="display: flex; gap: 20px;">
+        <a href="#projects">Работы</a>
+        <a href="https://t.me/gallery_40" target="_blank" rel="noopener">Telegram</a>
       </div>
     </footer>
-  </div>
+  </main>
 </body>
 </html>
